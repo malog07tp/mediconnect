@@ -25,3 +25,14 @@ CREATE TABLE candidatures (
   date_depot DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 -- innodb c'est le moteur qui range les données, il gère les transactions et se répare tout seul si ça plante
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- comptes pour se connecter (candidat, rh, admin)
+DROP TABLE IF EXISTS comptes;
+CREATE TABLE comptes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  login VARCHAR(50) NOT NULL UNIQUE,
+  -- on garde que le hash de password_hash, le sel est déjà dedans donc pas de clé à stocker
+  mot_de_passe_hash VARCHAR(255) NOT NULL,
+  role ENUM('candidat','rh','admin') NOT NULL,
+  date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
