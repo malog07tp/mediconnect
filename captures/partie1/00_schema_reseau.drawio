@@ -1,0 +1,98 @@
+<mxfile host="drawio">
+  <diagram id="schema" name="Schéma réseau">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="MEDICONNECT : architecture réseau (Partie 1)" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="285" y="10" width="600" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="internet" value="Internet" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="515" y="60" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="phone" value="&lt;b&gt;Téléphone&lt;/b&gt; (partage de connexion Wi-Fi)&lt;br&gt;Passerelle / DNS : 192.168.X.1/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="180" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lan" value="" style="line;strokeWidth=3;html=1;strokeColor=#6c8ebf;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;fontSize=12;fontColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="1090" height="10" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lanlbl" value="Réseau local 192.168.X.0/24 (IP fixes, sans DHCP)" style="text;html=1;fontSize=12;fontColor=#6c8ebf;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="600" y="258" width="360" height="24" as="geometry" /></mxCell>
+        <mxCell id="cand" value="&lt;b&gt;Poste candidat&lt;/b&gt;&lt;br&gt;VM client sur Mac 2 (pont)&lt;br&gt;192.168.X.203/24&lt;br&gt;Navigateur web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="385" width="180" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="admin" value="&lt;b&gt;Poste admin / RH&lt;/b&gt;&lt;br&gt;Mac 1 (macOS)&lt;br&gt;192.168.X.202/24&lt;br&gt;Client SSH + navigateur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="950" y="385" width="180" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="srv" value="&lt;b&gt;VM srv-lamp sur PC Windows&lt;/b&gt; : 192.168.X.201/24 (pont)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="395" y="350" width="380" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ufw" value="&lt;b&gt;Pare-feu UFW&lt;/b&gt;&lt;br&gt;deny incoming / allow outgoing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="srv">
+          <mxGeometry x="20" y="45" width="340" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ssh" value="OpenSSH&lt;br&gt;TCP 22" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" vertex="1" parent="srv">
+          <mxGeometry x="20" y="125" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Apache2 + PHP&lt;br&gt;TCP 80 / 443" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" vertex="1" parent="srv">
+          <mxGeometry x="140" y="125" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="MariaDB&lt;br&gt;127.0.0.1:3306 (local uniquement)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" vertex="1" parent="srv">
+          <mxGeometry x="140" y="200" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ufw_ssh" style="endArrow=block;html=1;strokeColor=#82b366;" edge="1" parent="srv" source="ufw" target="ssh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ufw_web" style="endArrow=block;html=1;strokeColor=#82b366;" edge="1" parent="srv" source="ufw" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_web_db" style="endArrow=block;html=1;strokeColor=#82b366;" edge="1" parent="srv" source="web" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l_int" style="endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1" source="internet" target="phone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_phone" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" parent="1" source="phone">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="585" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_cand" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" parent="1" target="cand">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="295" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_admin" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" parent="1" target="admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="295" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_srv" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" parent="1" target="srv">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="585" y="295" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f_cand_ok" value="TCP 80 / 443&lt;br&gt;autorisé" style="endArrow=block;html=1;strokeColor=#2e7d32;strokeWidth=2;fontColor=#2e7d32;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="cand" target="ufw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_cand_ko" value="TCP 22 : bloqué" style="endArrow=cross;endFill=0;html=1;strokeColor=#c62828;strokeWidth=2;dashed=1;fontColor=#c62828;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="cand" target="ssh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_admin_ok" value="TCP 22 (SSH) + 443&lt;br&gt;autorisé" style="endArrow=block;html=1;strokeColor=#2e7d32;strokeWidth=2;fontColor=#2e7d32;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="admin" target="ufw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend" value="&lt;b&gt;Légende&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#2e7d32&quot;&gt;━━ flux autorisé par UFW&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#c62828&quot;&gt;- - flux bloqué (deny incoming)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#6c8ebf&quot;&gt;━━ lien réseau local&lt;/font&gt;&lt;br&gt;Tout autre port entrant est refusé (moindre privilège, RGPD art. 32)." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#ffffff;strokeColor=#999999;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="300" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
