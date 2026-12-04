@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor C as Candidat
+    participant N as Navigateur
+    participant S as Serveur PHP
+    participant B as MariaDB
+
+    C->>N: Remplit et envoie le formulaire
+    N->>N: Vérifie les champs (HTML5 + JS)
+    opt Saisie invalide
+        N-->>C: Affiche les erreurs (rien n'est envoyé)
+    end
+    N->>S: POST en HTTPS + jeton CSRF
+    S->>S: Vérifie le jeton puis revérifie chaque champ
+    alt Jeton absent ou faux
+        S-->>N: 403 Requête refusée
+    else Champ invalide
+        S-->>N: Retour au formulaire avec les erreurs
+    else Tout est valide
+        S->>B: INSERT préparé (PDO, compte mediconnect_app)
+        B-->>S: Ligne enregistrée
+        S-->>N: Redirection vers la page de confirmation
+        N-->>C: Confirmation + information RGPD
+    end
