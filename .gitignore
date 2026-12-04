@@ -3,3 +3,7 @@
 config.local.php
 .env
 uploads/
+# Fichiers perso de Mehdi, pas dans le depot
+CM_RGPD_INSA_2026.pptx
+Projet_RGPD_3A_MEDICONNECT_v2_2026.pdf
+GEMINI.md
