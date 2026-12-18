@@ -1,0 +1,4 @@
+# Extrait de /etc/mysql/mariadb.conf.d/50-server.cnf (srv-lamp, relevé le 18/12/2026)
+# MariaDB n'écoute que sur la boucle locale : la base n'est pas joignable depuis le réseau.
+[mysqld]
+bind-address            = 127.0.0.1

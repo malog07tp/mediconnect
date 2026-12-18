@@ -1,6 +1,7 @@
 .DS_Store
 *.log
 config.local.php
+config*.local.php
 .env
 uploads/
 # Fichiers perso de Mehdi, pas dans le depot

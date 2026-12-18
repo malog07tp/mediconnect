@@ -3,6 +3,7 @@ CREATE DATABASE IF NOT EXISTS mediconnect
 
 USE mediconnect;
 
+DROP TABLE IF EXISTS journal;
 DROP TABLE IF EXISTS candidatures;
 
 CREATE TABLE candidatures (
@@ -35,4 +36,23 @@ CREATE TABLE comptes (
   mot_de_passe_hash VARCHAR(255) NOT NULL,
   role ENUM('candidat','rh','admin') NOT NULL,
   date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- journal des actions faites dans l'appli (dépôt, consultation, export, suppression, connexion)
+-- l'appli peut juste ajouter des lignes, jamais les modifier ni les effacer (voir utilisateur_app.sql)
+CREATE TABLE journal (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  date_action DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- null quand c'est un candidat qui dépose sans compte
+  login VARCHAR(50) NULL,
+  role ENUM('candidat','rh','admin') NULL,
+  action ENUM('depot','consultation','export','suppression','connexion','echec_connexion','refus') NOT NULL,
+  -- pas de clé étrangère : sinon on pourrait plus supprimer une candidature, ou la trace partirait avec
+  candidature_id INT UNSIGNED NULL,
+  -- 45 pour que ça rentre aussi en ipv6
+  ip VARCHAR(45) NOT NULL,
+  -- jamais de donnée du candidat ici (pas de nom, pas de n° de sécu), juste l'id
+  detail VARCHAR(255) NULL,
+  INDEX (date_action),
+  INDEX (candidature_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -25,8 +25,8 @@ Sujet : M. Fenêtre, MEDICONNECT v2 2026 (distribué en cours).
 
 ## Environnement
 
-- Serveur `srv-lamp` : VM Ubuntu sous VMware (validé par l'enseignant), accès par pont sur le Wi-Fi du téléphone, IP fixe en `.201`.
-- Poste admin en `.202`, poste candidat en `.203`.
+- Serveur `srv-lamp` : VM Ubuntu sous VMware (validé par l'enseignant), accès par pont sur le Wi-Fi du téléphone, IP fixe `172.20.10.11`.
+- Poste admin `172.20.10.12`, poste candidat `172.20.10.13`.
 - Base `mediconnect` en `utf8mb4`.
 
 ## Lancer la base en local
@@ -37,10 +37,9 @@ mysql -u root -p < sql/schema.sql
 
 ## Avancement
 
-- [x] Partie 1 : adressage, schéma, matrice de flux, UFW (reste ping / nmap sur le Wi-Fi du téléphone)
-- [ ] Partie 2 : LAMP + HTTPS
-- [x] Partie 3 : table `candidatures` (v1)
-- [ ] Partie 3 : formulaire + sécurité (PDO, CSRF, XSS) + tests d'attaque
-- [ ] Partie 4 : droits et journalisation
+- [x] Partie 1 : adressage, schéma, matrice de flux, UFW, ping et nmap
+- [x] Partie 2 : LAMP, HTTPS et durcissement
+- [x] Partie 3 : formulaire, sécurité (PDO, CSRF, XSS) et tests d'attaque (bonus CV à faire)
+- [ ] Partie 4 : droits et journalisation (commencée)
 - [ ] Partie 5 : PIA
 - [ ] Partie 6 : synthèse et plan de mise en conformité
