@@ -139,8 +139,9 @@ Pendant la bascule, une règle SSH temporaire autorisait le PC hôte (`172.20.10
 - **Interprétation :** `srv-lamp` tourne sous Ubuntu 26.04.1 LTS. Une version LTS (support à long terme) reçoit des correctifs de sécurité pendant plusieurs années, ce qui permet de garder le serveur à jour dans la durée (art. 32). Les VM de labo sont créées dans la même version pour que les tests reflètent la production.
 
 ### 5.8 Point de restauration
-- **Preuve (facultative) :** `captures/partie1/10_snapshot_srv_lamp.png`
-- **Interprétation :** snapshots VMware `P1-reseau-UFW-OK-2026-12-04` (réseau et pare-feu validés) et `P2-avant-durcissement-P4-2026-12-11` (avant le durcissement d'Apache et les droits système). Ils permettent de rétablir rapidement le serveur en cas d'erreur (art. 32.1.c : capacité à rétablir la disponibilité).
+- **Commande (PC hôte) :** `vmrun listSnapshots VM-Web\VM-Web.vmx` (`VM-Web` est le nom de `srv-lamp` dans VMware)
+- **Preuve :** `captures/partie1/10_snapshot_srv_lamp.png`
+- **Interprétation :** snapshots VMware `P1-reseau-UFW-OK-2026-12-04` (réseau et pare-feu validés), `P2-avant-durcissement-P4-2026-12-11` (avant le durcissement d'Apache et les droits système) et `P2-Apache-PHP-OK-2026-12-18` (Apache et PHP durcis). Ils permettent de rétablir rapidement le serveur en cas d'erreur (art. 32.1.c : capacité à rétablir la disponibilité).
 
 ---
 
